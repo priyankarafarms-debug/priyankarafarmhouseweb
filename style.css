@@ -1,0 +1,244 @@
+/* General */
+body{
+  margin:0;
+  font-family:Arial;
+  background:#F4F7F4;
+}
+
+/* Header */
+header{
+  background:linear-gradient(90deg,#1B5E20,#4CAF50,#FFC107);
+  padding:20px 50px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo-area{
+  display:flex;
+  align-items:center;
+}
+
+.logo-area img{
+  height:90px; /* Larger logo */
+  margin-right:15px;
+}
+
+.logo-area h1{
+  color:white;
+}
+
+nav {
+  display: flex;
+  justify-content: flex-start; /* start from left */
+  gap: 40px; /* space between each button */
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  display: flex;
+  align-items: center; /* icon vertically aligned with text */
+  font-size: 18px;
+  transition: all 0.3s ease;
+}
+
+nav a i {
+  margin-right: 8px; /* space between icon and text */
+}
+
+nav a:hover {
+  transform: scale(1.1);
+  color: #FFD54F;
+}
+/* HERO */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 60vh;
+  overflow: hidden;
+}
+
+.hero-slider {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.hero-slide {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: none;
+}
+
+.hero-text {
+  position: absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  color:white;
+  text-align:center;
+  animation: fadeInText 2s ease-in-out;
+}
+
+.hero-text h2{
+  font-size:48px;
+  background: rgba(0,0,0,0.5);
+  padding:20px;
+  border-radius:10px;
+}
+
+/* Hero text animation */
+@keyframes fadeInText {
+  0% {opacity:0; transform:translate(-50%,-60%);}
+  100% {opacity:1; transform:translate(-50%,-50%);}
+}
+
+/* Container */
+.container{
+  width:90%;
+  max-width:1100px;
+  margin:auto;
+  padding:50px 0;
+  text-align:center;
+}
+
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+
+.gallery img{
+  width:100%;
+  border-radius:10px;
+  opacity:0;
+  animation: fadeIn 1.5s forwards;
+}
+
+.fade-in{
+  animation-delay:0.5s;
+}
+
+/* Fade in animation */
+@keyframes fadeIn{
+  from {opacity:0; transform: translateY(30px);}
+  to {opacity:1; transform: translateY(0);}
+}
+
+/* Footer */
+footer{
+  background:#1B5E20;
+  color:white;
+  text-align:center;
+  padding:20px;
+}
+.accessibility-btn{
+position:fixed;
+right:20px;
+bottom:100px;
+background:#2E7D32;
+color:white;
+padding:12px 15px;
+border-radius:8px;
+cursor:pointer;
+z-index:999;
+}
+
+.access-panel{
+display:none;
+position:fixed;
+right:20px;
+bottom:150px;
+background:white;
+padding:15px;
+box-shadow:0 5px 20px rgba(0,0,0,0.2);
+border-radius:10px;
+}
+
+.access-panel button{
+display:block;
+margin:8px 0;
+padding:8px;
+width:120px;
+}
+.chatbot{
+position:fixed;
+right:20px;
+bottom:20px;
+width:280px;
+font-family:Arial;
+}
+
+.chat-header{
+background:#2E7D32;
+color:white;
+padding:10px;
+cursor:pointer;
+}
+
+.chat-body{
+display:none;
+background:white;
+border:1px solid #ccc;
+padding:10px;
+height:300px;
+}
+
+#chatMessages{
+height:200px;
+overflow-y:auto;
+margin-bottom:10px;
+}
+
+#chatInput{
+width:70%;
+}
+.footer{
+background:#1B5E20;
+color:white;
+padding:40px 20px;
+}
+
+.footer-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:30px;
+}
+
+.footer-logo{
+width:80px;
+margin-bottom:10px;
+}
+
+.footer-links ul{
+list-style:none;
+padding:0;
+}
+
+.footer-links li{
+margin:8px 0;
+}
+
+.footer-links a{
+color:white;
+text-decoration:none;
+}
+
+.footer-social a{
+font-size:22px;
+margin-right:10px;
+color:white;
+}
+
+.footer-bottom{
+margin-top:20px;
+text-align:center;
+border-top:1px solid rgba(255,255,255,0.3);
+padding-top:10px;
+}
