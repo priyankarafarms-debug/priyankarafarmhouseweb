@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRIYANKARA FARM HOUSE · Anuradhapura</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            background-color: #fcf9f3;
+            color: #1e2a1e;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* === navigation / header === */
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 5%;
+            background: #2b4b2b;
+            color: white;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        /* logo image style */
+        .logo-area img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #f5c542;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        .farm-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        .farm-title span {
+            font-size: 0.9rem;
+            font-weight: 300;
+            display: block;
+            line-height: 1.2;
+            color: #fceeb5;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+        }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 0.4rem 0;
+            border-bottom: 2px solid transparent;
+            transition: 0.2s;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            border-bottom-color: #f5c542;
+            color: #fceeb5;
+        }
+
+        /* === hero (with image) ===== */
+        .hero {
+            background: linear-gradient(97deg, rgba(30,50,30,0.75) 0%, rgba(70,90,40,0.6) 100%), url('ChatGPT Image Mar 5, 2026, 06_30_59 PM.png') center/cover no-repeat;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 2rem;
+            border-bottom: 8px solid #f5c542;
+        }
+
+        .hero-content {
+            max-width: 1000px;
+        }
+        .hero-content h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            text-shadow: 2px 2px 12px #1d2b1d;
+            letter-spacing: 2px;
+        }
+        .hero-tagline {
+            font-size: 2rem;
+            font-weight: 300;
+            margin: 1rem 0 2rem;
+            background: rgba(0,0,0,0.3);
+            display: inline-block;
+            padding: 0.5rem 2rem;
+            border-radius: 60px;
+            backdrop-filter: blur(3px);
+        }
+        .hero-desc {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+            background: rgba(44, 66, 44, 0.6);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 400;
+        }
+        .hero-btn {
+            background: #f5c542;
+            color: #1e3a1e;
+            border: none;
+            padding: 1rem 3rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            border-radius: 60px;
+            cursor: pointer;
+            box-shadow: 0 8px 0 #a07d2b;
+            transition: 0.1s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .hero-btn:active {
+            transform: translateY(5px);
+            box-shadow: 0 3px 0 #a07d2b;
+        }
+
+        /* === sections general ===================== */
+        .section {
+            padding: 5rem 8%;
+        }
+        .section-title {
+            font-size: 2.8rem;
+            color: #2b4b2b;
+            margin-bottom: 2.5rem;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 80px;
+            height: 5px;
+            background: #f5c542;
+            border-radius: 10px;
+        }
+        .section-light {
+            background: #f5efe2;
+        }
+
+        /* === about / intro ======================== */
+        .about-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3rem;
+            align-items: center;
+        }
+        .about-text {
+            flex: 2;
+            min-width: 300px;
+        }
+        .about-highlight {
+            background: #e9d6a3;
+            padding: 2rem;
+            border-radius: 30px;
+            box-shadow: 0 20px 30px -10px rgba(60, 80, 30, 0.3);
+            flex: 1;
+            min-width: 260px;
+            color: #1d2a1d;
+        }
+        .about-text p {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+        .about-text i {
+            color: #2b4b2b;
+            width: 30px;
+        }
+        .owner-name {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #2b4b2b;
+            margin: 0.5rem 0 0;
+        }
+        .owner-title {
+            font-weight: 300;
+            font-style: italic;
+            border-top: 2px dashed #b38b40;
+            padding-top: 0.8rem;
+            margin-top: 1rem;
+        }
+
+        /* === stats ================================ */
+        .stats-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            background: #2b4b2b;
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 60px;
+            margin: 2rem 0;
+        }
+        .stat-item {
+            text-align: center;
+            font-size: 1.5rem;
+        }
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #f5c542;
+        }
+
+        /* === menu / order page (with <img> tags) === */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .menu-card {
+            background: white;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px -10px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
+            border: 1px solid #ddd0b0;
+        }
+        .menu-card:hover {
+            transform: scale(1.02);
+        }
+        /* product image style */
+        .menu-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+            border-bottom: 4px solid #f5c542;
+        }
+        .card-content {
+            padding: 1.5rem 1.5rem 2rem;
+        }
+        .card-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2b4b2b;
+        }
+        .card-desc {
+            margin: 0.7rem 0 1.2rem;
+            color: #3f4a3f;
+        }
+        .card-price {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #b9761c;
+            margin-bottom: 1.2rem;
+        }
+        .order-now-btn {
+            background: #25D366;
+            border: none;
+            color: white;
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+            border-bottom: 4px solid #128C7E;
+        }
+        .order-now-btn i {
+            font-size: 1.8rem;
+        }
+        .order-now-btn:active {
+            transform: translateY(3px);
+            border-bottom-width: 2px;
+        }
+        /* quantity selector modal simple (hidden by default) */
+        .qty-overlay {
+            display: none;
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            padding: 1.5rem 2rem;
+            border-radius: 60px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            z-index: 99;
+            border: 3px solid #f5c542;
+            align-items: center;
+            gap: 2rem;
+        }
+        .qty-overlay.show {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .qty-overlay select {
+            font-size: 1.6rem;
+            padding: 0.5rem 1.5rem;
+            border-radius: 40px;
+            border: 2px solid #2b4b2b;
+            background: #fcf9f3;
+        }
+        .qty-overlay button {
+            background: #25D366;
+            border: none;
+            color: white;
+            padding: 0.8rem 2.5rem;
+            font-size: 1.4rem;
+            border-radius: 60px;
+            font-weight: 600;
+            cursor: pointer;
+            border-bottom: 4px solid #128C7E;
+        }
+
+        /* === footer / contact ===================== */
+        .footer {
+            background: #1a2f1a;
+            color: #ece3cc;
+            padding: 3rem 8% 2rem;
+        }
+        .footer-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+        .footer h3 {
+            color: #f5c542;
+            margin-bottom: 1rem;
+        }
+        .footer a {
+            color: #fceeb5;
+            text-decoration: none;
+        }
+        .whatsapp-badge {
+            background: #25D366;
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 0.5rem;
+        }
+        .copyright {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid #5b6e3f;
+        }
+
+        /* === responsiveness ======================= */
+        @media (max-width: 800px) {
+            .navbar { flex-direction: column; gap: 0.5rem; }
+            .nav-links { gap: 1.5rem; flex-wrap: wrap; justify-content: center; }
+            .hero-content h1 { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ========== HEADER with ACTUAL SAMPLE LOGO IMAGE ========= -->
+<nav class="navbar">
+    <div class="logo-area">
+        <!-- SAMPLE LOGO (free round farm logo from placeholder) -->
+        <img src="slazzer-preview-wyqtr.png" alt="Priyankara Farm logo">
+        <!-- you can replace the src with your own logo file -->
+        <div class="farm-title">
+            PRIYANKARA FARM HOUSE
+            <span>since 1995 · anuradhapura</span>
+        </div>
+    </div>
+    <div class="nav-links">
+        <a href="#home" class="active">Home</a>
+        <a href="#about">About</a>
+        <a href="#order-items">Order Items</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<!-- ========== HERO with SAMPLE BACKGROUND IMAGE (already set in CSS) ========= -->
+<section id="home" class="hero">
+    <div class="hero-content">
+        <h1><i class="fas fa-egg"></i> PRIYANKARA <br>FARM HOUSE</h1>
+        <div class="hero-tagline">Premium Eggs & Farm Fresh Produce</div>
+        <p class="hero-desc">Anuradhapura's most trusted egg provider · farm freshness since 1995</p>
+        <a href="#order-items" class="hero-btn">🍳 ORDER NOW</a>
+    </div>
+</section>
+
+<!-- ========== ABOUT & DETAILS (extended) ========= -->
+<section id="about" class="section">
+    <h2 class="section-title">Our story</h2>
+    <div class="about-grid">
+        <div class="about-text">
+            <p><i class="fas fa-check-circle"></i> <strong>Since 1995</strong> — Priyankara Farm House has been the backbone of fresh egg supply in Anuradhapura. What started as a small family farm is now a symbol of quality.</p>
+            <p><i class="fas fa-trophy"></i> <strong>Best egg provider in the region</strong>, known for our free-range, nutritious eggs and personalized service. We deliver to hotels, households, and local businesses.</p>
+            <p><i class="fas fa-leaf"></i> Our hens are raised ethically, fed with natural grains — the taste tells the difference. We also offer organic vegetables and farm chicken (pre-order).</p>
+            <p><i class="fas fa-hand-holding-heart"></i> We believe in transparency, trust, and the warmth of a family business. Every order is handled with care.</p>
+        </div>
+        <div class="about-highlight">
+            <h3><i class="fas fa-user-tie"></i> Owned & managed by</h3>
+            <div class="owner-name">Mr.Sujeewa Priyankara</div>
+            <div class="owner-name" style="font-size:1.4rem;">& Mrs.Nishanthi Kumari</div>
+            <p class="owner-title">second generation farmers, dedicated to excellence</p>
+            <hr style="border:1px dashed #b38b40; margin:1.5rem 0">
+            <p><i class="fas fa-phone-alt"></i> +94 77 982 0212 (WhatsApp)<br><i class="fas fa-map-marker-alt"></i> Lot100,second lane,Mahanelubewa,Hidogama,Priyankara farm house,Anuradhapura</p>
+        </div>
+    </div>
+
+    <!-- stats extension -->
+    <div class="stats-row">
+        <div class="stat-item"><span class="stat-number">29+</span> years of trust</div>
+        <div class="stat-item"><span class="stat-number">500+</span> eggs daily</div>
+        <div class="stat-item"><span class="stat-number">500+</span> happy families</div>
+        <div class="stat-item"><span class="stat-number">100%</span> natural</div>
+    </div>
+</section>
+
+<!-- ========== ORDER ITEMS PAGE (menu) WITH SAMPLE PRODUCT IMAGES ========= -->
+<section id="order-items" class="section section-light">
+    <h2 class="section-title">🍽️ Order items</h2>
+    <p style="font-size:1.3rem; margin-bottom:1.5rem;">Fresh from farm — click "order now", select quantity, and it's sent to our WhatsApp.</p>
+
+    <div class="menu-grid" id="menuGrid">
+        <!-- card 1 - Eggs with image -->
+        <div class="menu-card" data-product="Farm Fresh Eggs (12 pcs)" data-price="380">
+            <img src="https://images.unsplash.com/photo-1587486913049-53fc88980cfc?q=80&w=1735&auto=format&fit=crop" alt="fresh eggs">
+            <div class="card-content">
+                <div class="card-title">🥚 Premium Eggs</div>
+                <div class="card-desc">Farm-fresh brown eggs · dozen (12pcs). Rich in flavor.</div>
+                <div class="card-price">LKR 380</div>
+                <button class="order-now-btn" data-product="Farm Fresh Eggs (12 pcs)" data-price="380"><i class="fab fa-whatsapp"></i> ORDER NOW</button>
+            </div>
+        </div>
+        <!-- card 2 - Chicken with image -->
+        <div class="menu-card" data-product="Country Chicken (whole)" data-price="1450">
+            <img src="https://images.unsplash.com/photo-1587593810167-a84920ea0781?q=80&w=1740&auto=format&fit=crop" alt="free range chicken">
+            <div class="card-content">
+                <div class="card-title">🐔 Free-range Chicken</div>
+                <div class="card-desc">Whole country chicken, approx 1.2kg. Cleaned & ready.</div>
+                <div class="card-price">LKR 1450</div>
+                <button class="order-now-btn" data-product="Country Chicken (whole)" data-price="1450"><i class="fab fa-whatsapp"></i> ORDER NOW</button>
+            </div>
+        </div>
+        <!-- card 3 - Egg Tray with image -->
+        <div class="menu-card" data-product="Eggs Tray (30 eggs)" data-price="920">
+            <img src="ChatGPT Image Mar 16, 2026, 02_33_18 PM.png" alt="egg tray 30 pcs">
+            <div class="card-content">
+                <div class="card-title">📦 Egg Tray (30 pcs)</div>
+                <div class="card-desc">Family pack / hotels. Best for bulk use.</div>
+                <div class="card-price">LKR 920</div>
+                <button class="order-now-btn" data-product="Eggs Tray (30 eggs)" data-price="920"><i class="fab fa-whatsapp"></i> ORDER NOW</button>
+            </div>
+        </div>
+        <!-- card 4 - Vegetable box with image -->
+        <div class="menu-card" data-product="Organic Vegetable box" data-price="890">
+            <img src="knl;bj ..png" alt="organic vegetables">
+            <div class="card-content">
+                <div class="card-title">🥕 Veggie Gift box</div>
+                <div class="card-desc">Seasonal organic veggies (beans, carrots, leafy).</div>
+                <div class="card-price">LKR 890</div>
+                <button class="order-now-btn" data-product="Organic Vegetable box" data-price="890"><i class="fab fa-whatsapp"></i> ORDER NOW</button>
+            </div>
+        </div>
+        <!-- you can add more cards following the same pattern -->
+    </div>
+    <p style="margin-top:2rem; font-style:italic; color:#4a644a;"><i class="fas fa-store-alt"></i> More products available on request: duck eggs, pumpkin, honey – just ask via WhatsApp!</p>
+</section>
+
+<!-- ========== FLOATING QUANTITY SELECTOR (hidden until click) ========= -->
+<div class="qty-overlay" id="qtySelector">
+    <span style="font-size:1.5rem; font-weight:600;" id="selectedProductLabel">Eggs (dozen)</span>
+    <select id="qtySelect">
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+        <option value="6">6</option>
+        <option value="7">7</option>
+        <option value="8">8</option>
+        <option value="9">9</option>
+        <option value="10+ (contact us)">10+ (contact us)</option>
+    </select>
+    <button id="confirmQtyBtn"><i class="fab fa-whatsapp"></i> Send to WhatsApp</button>
+</div>
+
+<!-- ========== CONTACT / FOOTER ========= -->
+<!-- ========== FOOTER with social media & designer credit ========= -->
+<footer id="contact" class="footer">
+    <div class="footer-grid">
+        <!-- Farm info column -->
+        <div>
+            <h3><i class="fas fa-seedling"></i> PRIYANKARA FARM HOUSE</h3>
+            <p><i class="fas fa-map-pin"></i> No 122, Farm Road, Anuradhapura, Sri Lanka</p>
+            <p><i class="fas fa-phone"></i> +94 77 982 0212 (WhatsApp)</p>
+            <p><i class="fas fa-clock"></i> Mon-Sun: 7am – 7pm</p>
+            <a class="whatsapp-badge" href="https://wa.me/94779820212" target="_blank" rel="noopener noreferrer">
+                <i class="fab fa-whatsapp"></i> Order via WhatsApp
+            </a>
+        </div>
+
+        <!-- Quick links column -->
+        <div>
+            <h3><i class="fas fa-compass"></i> Quick links</h3>
+            <p><a href="#home">Home</a> · <a href="#about">About</a> · <a href="#order-items">Order</a></p>
+            <p>📍 Since 1995 — best eggs in Anuradhapura</p>
+            <p>✨ Owner: Priyankara & Chamari</p>
+        </div>
+
+        <!-- Social & designer column (UPDATED) -->
+        <div>
+            <h3><i class="fas fa-globe"></i> Connect with us</h3>
+            <div class="social-links">
+                <a href="#" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="#" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="#" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Twitter">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="https://wa.me/94779820212" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="WhatsApp">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+            </div>
+            <!-- Designer credit line -->
+            <p class="designer-credit">
+                <i class="fas fa-pencil-ruler"></i> Website designed <i class="fas fa-heart" style="color: #f5c542;"></i> by <strong>Sahan Lakmina @SL Tech Studios</strong>
+            </p>
+            <p class="delivery-note">
+                <i class="fas fa-truck"></i> Free delivery within Anuradhapura town (orders above LKR 800)
+            </p>
+        </div>
+    </div>
+
+    <!-- Bottom bar with copyright -->
+    <div class="copyright">
+        <p>© 2025 Priyankara Farm House. All rights reserved. | Fresh eggs, happy families.</p>
+    </div>
+</footer>
+
+<!-- ========== ADD THESE STYLES TO YOUR EXISTING CSS (paste inside <style> tag) ========= -->
+<style>
+    /* Additional footer styles – add these to your existing CSS */
+    .footer {
+        background: #1a2f1a;
+        color: #ece3cc;
+        padding: 3rem 8% 2rem;
+        border-top: 6px solid #f5c542;
+    }
+
+    .footer-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 2.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .footer h3 {
+        color: #f5c542;
+        margin-bottom: 1.2rem;
+        font-size: 1.4rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .footer p {
+        margin-bottom: 0.7rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .footer a {
+        color: #fceeb5;
+        text-decoration: none;
+        transition: color 0.2s;
+    }
+
+    .footer a:hover {
+        color: #f5c542;
+    }
+
+    .whatsapp-badge {
+        background: #25D366;
+        color: white !important;
+        padding: 0.7rem 1.5rem;
+        border-radius: 40px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-top: 0.5rem;
+        border-bottom: 3px solid #128C7E;
+        transition: 0.1s ease;
+    }
+
+    .whatsapp-badge:active {
+        transform: translateY(2px);
+        border-bottom-width: 1px;
+    }
+
+    /* social media icons */
+    .social-links {
+        display: flex;
+        gap: 1rem;
+        margin: 1rem 0 1.5rem;
+        flex-wrap: wrap;
+    }
+
+    .social-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        background: #2b4b2b;
+        border-radius: 50%;
+        color: #f5c542 !important;
+        font-size: 1.5rem;
+        transition: all 0.2s;
+        border: 2px solid #f5c542;
+    }
+
+    .social-icon:hover {
+        background: #f5c542;
+        color: #1a2f1a !important;
+        transform: translateY(-3px);
+        box-shadow: 0 5px 10px rgba(0,0,0,0.3);
+    }
+
+    .designer-credit {
+        margin: 1.2rem 0 0.8rem;
+        padding-top: 1rem;
+        border-top: 1px dashed #5b6e3f;
+        font-size: 1rem;
+    }
+
+    .designer-credit i {
+        margin: 0 2px;
+    }
+
+    .delivery-note {
+        font-size: 0.95rem;
+        opacity: 0.9;
+        font-style: italic;
+    }
+
+    .copyright {
+        text-align: center;
+        margin-top: 2rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid #5b6e3f;
+        font-size: 0.95rem;
+    }
+
+    /* make sure icons align nicely */
+    .fas, .fab {
+        filter: drop-shadow(0 2px 2px rgba(0,0,0,0.2));
+    }
+
+    @media (max-width: 600px) {
+        .footer-grid {
+            flex-direction: column;
+            gap: 2rem;
+        }
+        .social-links {
+            justify-content: center;
+        }
+    }
+</style>
+<!-- JavaScript for WhatsApp ordering with quantity popup -->
+<script>
+    (function() {
+        const WHATSAPP_NUMBER = '94779820212';   // your WhatsApp number
+        const BASE_MESSAGE = 'Hello Priyankara Farm House, I want to order:';
+
+        const qtyOverlay = document.getElementById('qtySelector');
+        const selectedProductLabel = document.getElementById('selectedProductLabel');
+        const qtySelect = document.getElementById('qtySelect');
+        const confirmBtn = document.getElementById('confirmQtyBtn');
+        
+        let currentProduct = '';
+
+        const orderButtons = document.querySelectorAll('.order-now-btn');
+        orderButtons.forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const card = this.closest('.menu-card');
+                const product = card ? (card.dataset.product || this.dataset.product) : this.dataset.product;
+                const price = card ? (card.dataset.price || this.dataset.price) : this.dataset.price;
+                
+                if (!product) return;
+
+                currentProduct = product;
+                selectedProductLabel.innerText = product + (price ? ` (LKR ${price})` : '');
+                qtySelect.value = '1';
+                qtyOverlay.classList.add('show');
+            });
+        });
+
+        confirmBtn.addEventListener('click', function() {
+            if (!currentProduct) {
+                qtyOverlay.classList.remove('show');
+                return;
+            }
+
+            let qty = qtySelect.value;
+            if (qty === '10+ (contact us)') {
+                qty = 'more than 10 (please contact)';
+            }
+
+            const productLine = `${currentProduct} - Quantity: ${qty}`;
+            const fullMessage = `${BASE_MESSAGE}%0A• ${productLine}%0A(Ordered via farm website)`;
+
+            const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${fullMessage}`;
+            window.open(waLink, '_blank');
+
+            qtyOverlay.classList.remove('show');
+            currentProduct = '';
+        });
+
+        document.addEventListener('click', function(e) {
+            if (!qtyOverlay.contains(e.target) && !e.target.classList.contains('order-now-btn')) {
+                qtyOverlay.classList.remove('show');
+            }
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                qtyOverlay.classList.remove('show');
+            }
+        });
+    })();
+</script>
+
+<!-- NOTE: All images are placeholders from Unsplash & Pexels. 
+     Replace the 'src' attributes with your own logo and product photos. -->
+
+    </body>
+</html>
