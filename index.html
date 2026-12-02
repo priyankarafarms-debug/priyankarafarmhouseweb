@@ -7,6 +7,191 @@
     <title>PRIYANKARA FARM HOUSE · Anuradhapura</title>
     <!-- Font Awesome 6 (free) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- ========== FULL-SCREEN WEBSITE OVERLAY BANNER ========== -->
+<style>
+    .site-full-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(16, 30, 16, 0.78);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1.5rem;
+        z-index: 99999;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .site-full-overlay.show-overlay {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .site-overlay-box {
+        position: relative;
+        width: 100%;
+        max-width: 720px;
+        background: linear-gradient(155deg, #fffdf7 0%, #f5e6c4 100%);
+        border: 4px solid #f5c542;
+        border-radius: 28px;
+        padding: 2.8rem 2.2rem 2.3rem;
+        text-align: center;
+        color: #1e2a1e;
+        box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
+        transform: scale(0.95);
+        transition: transform 0.3s ease;
+    }
+
+    .site-full-overlay.show-overlay .site-overlay-box {
+        transform: scale(1);
+    }
+
+    .site-overlay-close {
+        position: absolute;
+        top: 16px;
+        right: 18px;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: none;
+        background: rgba(43, 75, 43, 0.14);
+        color: #1e2a1e;
+        font-size: 1.5rem;
+        line-height: 1;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .site-overlay-close:hover {
+        background: rgba(43, 75, 43, 0.28);
+        transform: rotate(90deg);
+    }
+
+    .site-overlay-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #2b4b2b;
+        color: #f5c542;
+        font-size: 0.95rem;
+        font-weight: 700;
+        padding: 0.45rem 1.1rem;
+        border-radius: 999px;
+        margin-bottom: 1.3rem;
+    }
+
+    .site-overlay-message {
+        font-size: 1.85rem;
+        font-weight: 800;
+        line-height: 1.45;
+        color: #193019;
+        margin-bottom: 2rem;
+    }
+
+    .site-overlay-btn-wrap {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+    }
+
+    .site-overlay-skip-btn {
+        background: #2b4b2b;
+        color: #ffffff;
+        border: none;
+        padding: 0.95rem 2.4rem;
+        font-size: 1.1rem;
+        font-weight: 700;
+        border-radius: 999px;
+        cursor: pointer;
+        box-shadow: 0 6px 0 #142614;
+        transition: transform 0.12s ease, background 0.2s ease;
+    }
+
+    .site-overlay-skip-btn:hover {
+        background: #376137;
+    }
+
+    .site-overlay-skip-btn:active {
+        transform: translateY(3px);
+        box-shadow: 0 3px 0 #142614;
+    }
+
+    @media (max-width: 600px) {
+        .site-overlay-box {
+            padding: 2.3rem 1.3rem 1.8rem;
+            border-radius: 22px;
+        }
+        .site-overlay-message {
+            font-size: 1.3rem;
+        }
+        .site-overlay-skip-btn {
+            width: 100%;
+            max-width: 280px;
+        }
+    }
+</style>
+
+<div id="websiteOrderOverlay" class="site-full-overlay show-overlay" role="dialog" aria-modal="true" aria-labelledby="websiteOrderOverlayText">
+    <div class="site-overlay-box">
+        <button type="button" class="site-overlay-close" id="closeWebsiteOverlayX" aria-label="Close overlay">&times;</button>
+        <div class="site-overlay-tag">
+            <i class="fas fa-egg"></i> PRIYANKARA FARM HOUSE
+        </div>
+        <p id="websiteOrderOverlayText" class="site-overlay-message">
+            මේ වන විට ඇනවුම් පිරී ඇති බැවින් 2027 ජනවාරි මාසයේ සිට නව ඇනවුම් බාරගැනේ
+        </p>
+        <div class="site-overlay-btn-wrap">
+            <button type="button" class="site-overlay-skip-btn" id="skipWebsiteOverlayBtn">
+                Skip &amp; Continue
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function () {
+        const overlay = document.getElementById('websiteOrderOverlay');
+        const skipBtn = document.getElementById('skipWebsiteOverlayBtn');
+        const closeBtn = document.getElementById('closeWebsiteOverlayX');
+
+        if (!overlay) return;
+
+        document.body.style.overflow = 'hidden';
+
+        function hideOverlay() {
+            overlay.classList.remove('show-overlay');
+            document.body.style.overflow = '';
+            setTimeout(() => {
+                overlay.style.display = 'none';
+            }, 300);
+        }
+
+        skipBtn.addEventListener('click', hideOverlay);
+        closeBtn.addEventListener('click', hideOverlay);
+
+        overlay.addEventListener('click', function (e) {
+            if (e.target === overlay) {
+                hideOverlay();
+            }
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && overlay.classList.contains('show-overlay')) {
+                hideOverlay();
+            }
+        });
+    })();
+</script>
+ 
     <style>
         * {
             margin: 0;
